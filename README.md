@@ -1,14 +1,14 @@
 # LocalOCR
 
-**Пока только для Windows 10 и 11 (x64).** В окне и системном трее приложение называется **LocalOCR**.
+**Currently available for Windows 10 and 11 (x64) only.** The application is named **LocalOCR** in both its window and the system tray.
 
-Выделите область экрана мышью, чтобы скопировать текст со скриншота, из видео или из окна, где текст нельзя выделить обычным способом. Распознавание работает локально. После установки интернет не нужен.
+Select an area of your screen with the mouse to copy text from screenshots, videos, or windows where text cannot normally be selected. Text recognition runs locally. No internet connection is required after installation.
 
-![Окно LocalOCR с выбранным режимом Numeric OCR](preview-ui.png)
+![LocalOCR window with Numeric OCR mode selected](preview-ui.png)
 
-## Первый запуск
+## Getting started
 
-Установите [Python 3.12 x64](https://www.python.org/downloads/windows/) с компонентами Tcl/Tk и Python Launcher. Скачайте проект через **Code → Download ZIP** и распакуйте его или клонируйте репозиторий. В PowerShell из папки проекта выполните:
+Install [Python 3.12 x64](https://www.python.org/downloads/windows/) with Tcl/Tk and Python Launcher. Download the project using **Code → Download ZIP** and extract it, or clone the repository. Open PowerShell in the project directory and run:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -17,43 +17,43 @@ py -3.12 -m venv .venv
 .\Start.cmd
 ```
 
-Скрипт скачивает две модели PP-OCRv5 из [RapidOCR на ModelScope](https://www.modelscope.cn/models/RapidAI/RapidOCR) и проверяет SHA-256 каждого файла. Обе модели вместе занимают около 15 МБ. При повторном запуске скрипт пропускает проверенные файлы.
+The script downloads two PP-OCRv5 models from [RapidOCR on ModelScope](https://www.modelscope.cn/models/RapidAI/RapidOCR) and verifies the SHA-256 checksum of each file. Together, the models take up approximately 15 MB. Subsequent runs skip files that have already been verified.
 
-В дальнейшем достаточно открыть **Start.cmd**. В настройках можно включить запуск в трее при входе в Windows. Если перенесёте папку, создайте виртуальное окружение заново. Перед переносом отключите автозапуск.
+After installation, simply open **Start.cmd**. You can enable automatic startup in the system tray when signing in to Windows in the application settings. If you move the project folder, recreate the virtual environment. Disable automatic startup before moving the folder.
 
-## Как пользоваться
+## Usage
 
-Выберите режим в окне или через правый клик по значку в трее. Приложение запоминает выбор.
+Select a mode in the application window or by right-clicking the system tray icon. The application remembers your selection.
 
-| Режим | Что выделять |
+| Mode | What to select |
 | --- | --- |
-| **Smart OCR** | Русский и английский текст. Переносы строк и границы абзацев определяются по расположению текста. |
-| **Code OCR** | Одну строку с логином, хешем или кодом. Сохраняет регистр и убирает пробелы. |
-| **Numeric OCR** | Телефон, сумму или идентификатор в одну строку. Поддерживает ведущие нули, разделители и смешанные идентификаторы. |
+| **Smart OCR** | Russian and English text. Line breaks and paragraph boundaries are inferred from the text layout. |
+| **Code OCR** | A single line containing a username, hash, or code. Preserves letter case and removes spaces. |
+| **Numeric OCR** | A phone number, amount, or identifier on a single line. Supports leading zeros, separators, and mixed identifiers. |
 
-| Клавиши | Действие |
+| Shortcut | Action |
 | --- | --- |
-| Ctrl + Alt + T | Выделить область и скопировать результат. Если автокопирование отключено, откроется окно проверки. |
-| Ctrl + Alt + R | Выделить область и проверить результат перед копированием |
-| Esc | Отменить выделение или скрыть основное окно |
-| Enter | Скопировать результат из поля Code OCR или Numeric OCR |
-| Ctrl + Enter | Скопировать текст из редактора Smart OCR |
+| Ctrl + Alt + T | Select an area and copy the result. If automatic copying is disabled, a review window opens. |
+| Ctrl + Alt + R | Select an area and review the result before copying. |
+| Esc | Cancel the selection or hide the main window. |
+| Enter | Copy the result from the Code OCR or Numeric OCR field. |
+| Ctrl + Enter | Copy text from the Smart OCR editor. |
 
-Крестик скрывает окно в трее. Чтобы полностью закрыть приложение, нажмите правой кнопкой на значок и выберите **Выход**.
+The window's close button hides the application in the system tray. To exit completely, right-click the tray icon and select **Exit** (shown as **Выход** in the Russian interface).
 
-## Точность и приватность
+## Accuracy and privacy
 
-Для важных сумм и идентификаторов используйте **Ctrl + Alt + R**. Сравните результат с изображением, особенно символы `O/0`, `I/l/1` и похожие буквы кириллицы и латиницы. Выделяйте строку без соседних кнопок, рамок и подписей. Если распознать текст не удалось, прежнее содержимое буфера остаётся на месте.
+For important amounts and identifiers, use **Ctrl + Alt + R**. Compare the recognized text with the original image, paying particular attention to characters such as `O/0`, `I/l/1`, and similar-looking Cyrillic and Latin letters. Select the text line without surrounding buttons, borders, or labels. If recognition fails, the previous clipboard contents remain unchanged.
 
-Приложение обрабатывает изображение в памяти и не ведёт историю снимков. Скопированный текст попадает в системный буфер Windows, для которого могут быть включены журнал и синхронизация.
+The application processes images in memory and does not keep a screenshot history. Copied text is placed in the Windows system clipboard, which may have clipboard history and synchronization enabled.
 
-## Проверка установки
+## Verifying the installation
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 test_modes.py
 .\.venv\Scripts\python.exe -X utf8 test_ocr.py
 ```
 
-Первый тест проверяет три режима на светлом и тёмном фоне. Второй показывает число точных совпадений и выводит ошибки на разных шрифтах.
+The first test checks all three modes on light and dark backgrounds. The second reports the number of exact matches and displays recognition errors across different fonts.
 
-Распознавание основано на [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR), моделях [RapidOCR](https://github.com/RapidAI/RapidOCR) и [ONNX Runtime](https://onnxruntime.ai/). Интерфейс использует Tkinter, Pillow и Windows API.
+Text recognition is powered by [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR), [RapidOCR](https://github.com/RapidAI/RapidOCR) models, and [ONNX Runtime](https://onnxruntime.ai/). The interface uses Tkinter, Pillow, and the Windows API.
